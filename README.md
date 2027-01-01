@@ -1,8 +1,13 @@
 # WristGallery
 
-A photo gallery prototype for Android and Huawei Watch GT 7 Pro. The Android app turns a selected image into a JPEG and a thumbnail and previews the result on a circular display. The interface supports English and Russian.
+WristGallery prepares photos for the Huawei Watch GT 7 Pro. Pick an image on Android to see how it fits on the round 466 × 466 display without cropping. The interface is available in English and Russian.
 
-**Status** · Local image preparation and preview work on Android. The watch receiver handles one photo at a time. Its file handling and recovery logic have been tested with a simulated file system. The watch build and end-to-end transfer over Huawei Wear Engine still need device testing.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="images/android-watch.png">
+  <img src="images/android-watch.gif" alt="The Android preview and a round watch mockup cycle through the same four landscapes." width="100%">
+</picture>
+
+*Android preview and watch interface concept.*
 
 ## Try the Android preview
 
@@ -15,7 +20,7 @@ cd phone
 
 In Windows PowerShell, use `.\gradlew.bat` in place of `./gradlew`. The output is `phone/app/build/outputs/apk/debug/app-debug.apk` relative to the repository root.
 
-Open **Create test card** to preview a synthetic image with four corner markers. **Choose photo** uses the system picker. The app prepares copies in local app storage and leaves the original unchanged. The default build supports preview and connection diagnostics. Sending requires a configured watch peer.
+Tap **Choose photo** to open the system picker, or **Create test card** to check all four corners of the frame. WristGallery saves a JPEG and a thumbnail in local app storage and leaves the original unchanged.
 
 ## Test the receiver
 
