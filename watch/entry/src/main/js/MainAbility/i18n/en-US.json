@@ -1,0 +1,19 @@
+{
+  "strings": {
+    "empty": "No photos",
+    "open": "Receive photo",
+    "close": "Back",
+    "wait": "Waiting for phone",
+    "connected": "Connected",
+    "receiving": "Receiving 1 of 1",
+    "stored": "Saved",
+    "mismatch": "File check failed",
+    "error": "Check connection",
+    "cancelled": "Stopped",
+    "sample": "Test image",
+    "loading": "Opening…",
+    "info": "One photo only",
+    "replace": "Next photo replaces this one",
+    "unsupported": "Wear Engine unavailable"
+  }
+}

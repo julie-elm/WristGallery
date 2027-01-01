@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+def localId = rootProject.file('../application-id.local')
+def phoneId = localId.exists() ? localId.getText('UTF-8').trim() : 'dev.wristgallery'
+if (!(phoneId ==~ /[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+/)) {
+    throw new GradleException('Invalid Android application ID in application-id.local')
+}
+def fingerprint = providers.gradleProperty('watchFingerprint').orElse('').get().replace(':','').toUpperCase()
+if (fingerprint && !(fingerprint ==~ /[0-9A-F]{64}/)) {
+    throw new GradleException('watchFingerprint must be the SHA-256 fingerprint of the watch signing certificate.')
+}
+
+android {
+    namespace 'dev.wristgallery'
+    compileSdk 35
+    defaultConfig {
+        applicationId phoneId
+        minSdk 28
+        targetSdk 35
+        versionCode 4
+        versionName '0.1.3'
+        buildConfigField 'String', 'WATCH_SHA256', '"' + fingerprint + '"'
+    }
+    buildFeatures { compose true; buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
+
+dependencies {
+    implementation platform('androidx.compose:compose-bom:2025.04.01')
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.activity:activity-compose:1.10.1'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.1'
+    implementation 'com.huawei.hms:wearengine:5.0.2.306'
+}

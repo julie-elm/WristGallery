@@ -1,26 +1,36 @@
-# GT Gallery
+# WristGallery
 
-A proposed offline photo gallery for Huawei Watch GT 7 Pro and an Android companion app. The user selects photos on the phone and keeps a local copy on the watch for viewing without a connection.
+A photo gallery prototype for Android and Huawei Watch GT 7 Pro. The Android app turns a selected image into a JPEG and a thumbnail and previews the result on a circular display. The interface supports English and Russian.
 
-## Android companion
+**Status** · Local image preparation and preview work on Android. The watch receiver handles one photo at a time. Its file handling and recovery logic have been tested with a simulated file system. The watch build and end-to-end transfer over Huawei Wear Engine still need device testing.
 
-- Select images through the system picker, preview the queue and set the transfer order.
-- Respect EXIF orientation, preserve aspect ratios and leave the originals untouched.
-- Prepare a JPEG up to 466 × 466 pixels and a separate thumbnail up to 144 × 144 pixels. Strip location data, file names and other source metadata.
-- Show progress, allow cancellation and retry interrupted transfers without duplicating photos.
+## Try the Android preview
 
-## Watch app
+Use JDK 21 and Android SDK 35. Set `ANDROID_HOME` to the SDK directory or configure it in Android Studio. The first build downloads dependencies from Google, Maven Central and Huawei.
 
-- Provide a receive screen and a scrolling thumbnail grid.
-- Fit each image inside the circular screen and support horizontal swipes between photos.
-- Keep the gallery available after restart. Allow deletion from the watch or by an explicit request from the phone.
+```sh
+cd phone
+./gradlew :app:assembleDebug :app:lintDebug
+```
 
-## Transfer protocol
+In Windows PowerShell, use `.\gradlew.bat` in place of `./gradlew`. The output is `phone/app/build/outputs/apk/debug/app-debug.apk` relative to the repository root.
 
-Use Huawei Wear Engine over the existing pairing. Negotiate the protocol version and query the stored photo IDs before retrying a batch.
+Open **Create test card** to preview a synthetic image with four corner markers. **Choose photo** uses the system picker. The app prepares copies in local app storage and leaves the original unchanged. The default build supports preview and connection diagnostics. Sending requires a configured watch peer.
 
-For each photo, send the metadata, display JPEG and thumbnail in sequence. Check the sizes and SHA-256 digests of both files before publishing the entry. The phone marks a photo as stored only after the watch confirms the write.
+## Test the receiver
 
-## First device test
+From the repository root, run the tests with Node.js 24.
 
-Transfer one photo and its thumbnail, disconnect the phone and reopen the gallery after a watch restart. Interrupt a replacement and verify that the previous photo remains readable.
+```sh
+node --test tests/receiver.test.mjs
+```
+
+The tests cover file integrity, interrupted writes, cancellation, duplicate commits, recovery, bundle-specific file paths and image sizing. Both JPEG fixtures are generated test cards.
+
+## Watch project
+
+The `watch/` directory contains a Lite Wearable JS FA project for DevEco Studio. The default Android application ID is `dev.wristgallery`. The watch bundle adds `.watch`. To use another identifier, put the Android application ID on a single line in `application-id.local` at the repository root before building either app.
+
+For device testing, configure the peer certificates and Wear Engine access for the selected application IDs. Run `node watch/configure.mjs <android-certificate-sha256>` with the Android signing certificate fingerprint to generate the local watch configuration. Supply the watch signing certificate fingerprint to Gradle as `-PwatchFingerprint=<watch-certificate-sha256>`. Keep signing keys, profiles and generated device configuration outside version control.
+
+The incremental SHA-256 implementation is adapted from fast-sha256 1.3.0. See the [third-party notice](watch/THIRD_PARTY_LICENSES.txt).

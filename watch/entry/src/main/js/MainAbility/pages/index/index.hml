@@ -1,0 +1,20 @@
+<div class="page">
+    <div class="page" if="{{full}}" onclick="back">
+        <image src="{{image}}" style="width: {{w}}px; height: {{h}}px;"></image>
+    </div>
+    <div class="page" if="{{!full && !receiving && ready}}">
+        <text class="title">WristGallery</text>
+        <text if="{{!hasPhoto}}" class="line">{{ $t('strings.empty') }}</text>
+        <image if="{{hasPhoto}}" src="{{thumbnail}}" style="width: {{tw}}px; height: {{th}}px;" onclick="zoom"></image>
+        <text if="{{hasPhoto}}" class="hint">{{ $t('strings.replace') }}</text>
+        <text if="{{!hasPhoto}}" class="hint">{{ $t('strings.info') }}</text>
+        <text class="button" onclick="receive">{{ $t('strings.open') }}</text>
+        <text class="link" onclick="sample">{{ $t('strings.sample') }}</text>
+    </div>
+    <div class="page" if="{{receiving}}">
+        <text class="title">{{ $t('strings.open') }}</text>
+        <text class="line">{{label}}</text>
+        <text class="button" onclick="back">{{ $t('strings.close') }}</text>
+    </div>
+    <text class="line" if="{{!ready}}">{{label}}</text>
+</div>
