@@ -38,4 +38,8 @@ The `watch/` directory contains a Lite Wearable JS FA project for DevEco Studio.
 
 For device testing, configure the peer certificates and Wear Engine access for the selected application IDs. Run `node watch/configure.mjs <android-certificate-sha256>` with the Android signing certificate fingerprint to generate the local watch configuration. Supply the watch signing certificate fingerprint to Gradle as `-PwatchFingerprint=<watch-certificate-sha256>`. Keep signing keys, profiles and generated device configuration outside version control.
 
-The incremental SHA-256 implementation is adapted from fast-sha256 1.3.0. See the [third-party notice](watch/THIRD_PARTY_LICENSES.txt).
+## License
+
+WristGallery is licensed under the [MIT License](LICENSE).
+
+The Gradle Wrapper is distributed under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The watch app uses an incremental SHA-256 implementation adapted from fast-sha256 1.3.0 under the [Unlicense](watch/THIRD_PARTY_LICENSES.txt).
